@@ -1,0 +1,22 @@
+---
+const nav = [
+  { href: '/work', label: 'Work' },
+  { href: '/services', label: 'Services' },
+  { href: '/about', label: 'About' },
+];
+---
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="/">
+      <img src="/logo-mark.png" alt="Decision Craft Solutions" width="275" height="276" />
+      <span class="brand-txt">
+        <span class="n">Decision Craft</span>
+        <span class="s">Solutions</span>
+      </span>
+    </a>
+    <nav class="site-nav">
+      {nav.map((n) => <a href={n.href}>{n.label}</a>)}
+      <a class="btn" href="/contact">Book a call</a>
+    </nav>
+  </div>
+</header>

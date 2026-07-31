@@ -1,0 +1,33 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+
+const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title="Services — Decision Craft Solutions">
+  <section>
+    <div class="wrap">
+      <p class="label rise">Engagements</p>
+      <h1 class="rise">Six ways in, sized to the problem.</h1>
+      <p class="lede rise" style="margin-top:26px">Ordered by how much change they require. Most engagements start at the top, and the assessment decides how far down you actually need to go — not every problem needs something built.</p>
+    </div>
+  </section>
+  <section class="divide">
+    <div class="wrap">
+      <div class="svc-grid" style="margin-top:0">
+        {services.map((s) => <ServiceCard s={s} />)}
+      </div>
+    </div>
+  </section>
+  <section id="contact" class="cta-band">
+    <div class="wrap">
+      <div class="cta-in">
+        <p class="label">Next step</p>
+        <h2>Not sure which one you need?</h2>
+        <p class="lede">That's what the assessment is for. Start there and we'll work it out together.</p>
+        <a class="btn btn-primary btn-lg" href="/contact">Schedule a discovery call</a>
+      </div>
+    </div>
+  </section>
+</Base>

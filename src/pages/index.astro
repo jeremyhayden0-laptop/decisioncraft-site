@@ -1,0 +1,95 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import CaseLead from '../components/CaseLead.astro';
+import CaseCard from '../components/CaseCard.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+
+const allCases = (await getCollection('cases')).sort((a, b) => a.data.order - b.data.order);
+const lead = allCases.find((c) => c.data.featured) ?? allCases[0];
+const rest = allCases.filter((c) => c.id !== lead.id);
+const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title="Decision Craft Solutions — process and systems consulting">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1 class="rise">Operations rarely fail from lack of effort. They fail from <em>accumulated process</em>.</h1>
+        <p class="lede rise">I start by examining how the work actually runs today — before anyone specifies what to build. Most of what slows a business down turns out to be process, not software.</p>
+        <div class="hero-cta rise">
+          <a class="btn btn-primary btn-lg" href="/contact">Schedule a discovery call</a>
+          <span class="hero-note">30 minutes. No preparation, no obligation.</span>
+        </div>
+      </div>
+      <div class="hero-mark rise">
+        <img src="/logo-lockup.png" alt="Decision Craft Solutions" width="560" height="402" />
+      </div>
+    </div>
+  </section>
+
+  <section id="problem" class="divide">
+    <div class="wrap two-col">
+      <div>
+        <p class="label">The situation</p>
+        <h2>Most companies are working harder than they need to.</h2>
+      </div>
+      <div class="stack">
+        <p>Disconnected systems, manual workarounds, and processes that grew by accident create inefficiencies that slow operations, raise costs, cap growth, and wear down teams and customers alike.</p>
+        <p>Most organizations know something is off. Fewer are certain where to start, or what better would even look like.</p>
+        <p><strong>So the work doesn't begin with tools.</strong> It begins with how your business actually operates — then simplifies the workflows, aligns systems to support them, and leaves behind something your team can run without me.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="work" class="divide">
+    <div class="wrap">
+      <CaseLead c={lead} />
+      <div class="more-cases">
+        {rest.map((c) => <CaseCard c={c} />)}
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="divide">
+    <div class="wrap">
+      <p class="label">Engagements</p>
+      <h2>Six ways in, sized to the problem.</h2>
+      <p class="lede" style="margin-top:22px">Ordered by how much change they require. Most engagements start at the top, and the assessment decides how far down you actually need to go — not every problem needs something built.</p>
+      <div class="svc-grid">
+        {services.map((s) => <ServiceCard s={s} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="divide">
+    <div class="wrap">
+      <p class="label">Method</p>
+      <h2>The review comes before the build. Always.</h2>
+      <p class="lede" style="margin-top:22px">Plenty of projects begin with a solution already chosen and requirements gathered to justify it. This one begins a step earlier — with whether the process needs the solution at all.</p>
+      <div class="steps">
+        <div class="step"><div class="k">I</div><h3>Understand</h3><p>Observe the current process end to end — how work actually flows, not how the org chart says it does.</p></div>
+        <div class="step"><div class="k">II</div><h3>Diagnose</h3><p>Separate the real constraint from the assumed one, before any solution is on the table.</p></div>
+        <div class="step"><div class="k">III</div><h3>Redesign</h3><p>Define clearer processes, then align the systems that support them.</p></div>
+        <div class="step"><div class="k">IV</div><h3>Transfer</h3><p>Leave the team able to keep improving without ongoing outside help.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="cta-band">
+    <div class="wrap">
+      <div class="cta-in">
+        <p class="label">Next step</p>
+        <h2>Let's find the opportunity worth acting on.</h2>
+        <p class="lede">A conversation about what's working, what isn't, and where there's room to improve. If it isn't a fit, I'll tell you that directly.</p>
+        <a class="btn btn-primary btn-lg" href="/contact">Schedule a discovery call</a>
+        <div class="cta-list">
+          <span>30-minute conversation</span>
+          <span>No preparation required</span>
+          <span>No obligation</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</Base>

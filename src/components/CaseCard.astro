@@ -1,0 +1,26 @@
+---
+const { c } = Astro.props;
+const d = c.data;
+const wip = d.status === 'in-progress';
+---
+<div class="mcase">
+  <span class={wip ? 'status wip' : 'status'}>
+    {wip ? 'Live · in active development' : 'Completed'}
+  </span>
+  <span class="sector">{d.sector}</span>
+  <h3>{d.title}</h3>
+  <div class="mbeat">
+    <div class="bk">What we looked at</div>
+    <p>{d.lookedAt}</p>
+  </div>
+  <div class="mbeat found">
+    <div class="bk">What the review found</div>
+    <p>{d.found}</p>
+  </div>
+  <div class="metrics">
+    {d.metrics.map((m) => (
+      <div><span>{m.label}</span><b>{m.value}</b></div>
+    ))}
+  </div>
+  <p class="role">{d.role}</p>
+</div>

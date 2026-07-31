@@ -1,0 +1,35 @@
+---
+const { c } = Astro.props;
+const d = c.data;
+---
+<div class="case case-lead">
+  <p class="label">Selected work</p>
+  <span class="sector">{d.sector}</span>
+  <h2>{d.title}</h2>
+  {d.summary && <p class="lede">{d.summary}</p>}
+  <div class="beats">
+    <div class="beat">
+      <div class="bk">What we looked at</div>
+      <p>{d.lookedAt}</p>
+    </div>
+    <div class="beat found">
+      <div class="bk">What the review found</div>
+      <p>{d.found}</p>
+    </div>
+    {d.changed && (
+      <div class="beat">
+        <div class="bk">What changed</div>
+        <p>{d.changed}</p>
+      </div>
+    )}
+  </div>
+  <div class="results">
+    {d.metrics.map((m) => (
+      <div class="result">
+        <div class="num">{m.value}</div>
+        <div class="cap">{m.label}</div>
+      </div>
+    ))}
+  </div>
+  <p class="role">{d.role}</p>
+</div>

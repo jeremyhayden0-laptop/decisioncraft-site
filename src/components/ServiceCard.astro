@@ -1,0 +1,12 @@
+---
+const { s } = Astro.props;
+const d = s.data;
+---
+<div class="svc">
+  {d.rung && <span class="rung">{d.rung}</span>}
+  <h3>{d.title}</h3>
+  <p>{d.blurb}</p>
+  <ul>
+    {d.points.map((p) => <li>{p}</li>)}
+  </ul>
+</div>
